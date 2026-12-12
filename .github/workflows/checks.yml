@@ -1,0 +1,29 @@
+name: Node.js CI
+
+on:
+  push:
+   branches:
+     - main
+  pull_request:
+
+
+jobs: 
+ client:
+  defaults:
+   run:
+    working-directory: ./client
+  runs-on: ubuntu-latest
+
+  steps:
+    - uses: actions/checkout@v6
+    - name: Use Node.js
+      uses: actions/setup-node@v7
+      with:
+       node-version: 22
+       cache: npm
+       cache-dependency-path: client/package-lock.json
+
+    - name: Install dependencies
+      run: npm ci
+    - name: build
+      run: npm run build  
